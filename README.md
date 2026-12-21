@@ -55,3 +55,9 @@
 ## デプロイ（Cloudflare Pages）
 
 main ブランチへの push で自動デプロイされる想定です（Cloudflare Pages と 本リポジトリの接続が必要）。ビルドコマンドは不要（静的サイト）、出力ディレクトリはルート。
+
+## コラム（週1回・ウェブポチ）2026-12-21〜
+
+- 記事は `content/column/column-<slug>.md` を1つ足すだけ。配信のたびに `node tools/build.mjs` が `dist/` を組み立て、記事ページ・コラム一覧・トップの新着（3本）・sitemap・転送を作る（`wrangler.jsonc` の `build.command`）。見た目は `column-01.html` の型を使う
+- 週1回、kdm-seo-ops の記事ジョブ（火曜 6:00）が記事の PR を作り、ウェブポチの確認ページで先方が「公開する」を押すと自動で公開される
+- 写真は Google Flow で作り、`img/column/`（1200×675 の WebP）と `content/column/images.json` に足す
