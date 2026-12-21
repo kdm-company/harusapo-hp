@@ -67,3 +67,4 @@ body{line-break:strict}
 body .crumb,body .crumb a{font-size:14px}
 body .info dt,body .agree a{color:var(--c-head)}
 body .info dd{word-break:auto-phrase}
+body .prose a{color:var(--c-head)}
