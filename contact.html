@@ -184,9 +184,10 @@ var f=document.querySelector('form[action^="https://formsubmit.co/"]');
 if(f&&window.fetch&&window.FormData){f.addEventListener('submit',function(e){
  e.preventDefault();if(f.dataset.busy)return;f.dataset.busy='1';
  var s=f.querySelector('button[type=submit]');if(s)s.disabled=true;
- fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)})
-  .then(function(r){return r.json();})
-  .then(function(j){if(String(j.success)!=='true')throw new Error(j.message);location.href='/thanks';})
+ // 宛先は、有効化済みのいつもの送り先（/ajax/ は別に有効化が要るので使わない）
+ fetch(f.action,{method:'POST',body:new FormData(f)})
+  .then(function(r){return r.text();})
+  .then(function(t){if(!/submitted successfully/i.test(t))throw new Error('unknown');location.href='/thanks';})
   .catch(function(){f.submit();});
 });
 window.addEventListener('pageshow',function(){delete f.dataset.busy;var s=f.querySelector('button[type=submit]');if(s)s.disabled=false;});}
