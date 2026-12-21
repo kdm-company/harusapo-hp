@@ -10,7 +10,8 @@
 --color-text:#4B443C;
 --color-text-secondary:#6B6158;
 --color-accent:#D88477;
---c-head:#AE594E;
+--c-head:#A14F45;
+--c-head-deep:#994B40;
 --c-teal:#47786D;
 --c-pink:#FBE5D8;
 --c-mist:#EDF2E9;
@@ -77,19 +78,13 @@ body .faq-list{background:var(--c-paper)}
 /* --- 新着記事：桃色の帯 --- */
 body .sec.column-sec{background:var(--c-pink)}
 body .col-card{background:var(--c-paper);border:0;box-shadow:none}
-body .col-more a{border-bottom:2px solid var(--color-accent)}
+body .col-more a{border-bottom:2px solid var(--color-accent);color:var(--color-text)}
+body .col-card .col-go{color:var(--c-head)}
 
 /* --- フッター：色の面で区切る --- */
 body .ft{background:var(--c-foot)}
-body .ft-name-main{color:var(--c-head)}
+body .ft-name-main{color:var(--c-head-deep)}
 body .ft-nav a,body .ft-nav a:nth-child(2){border-color:var(--c-rule)}
-
-/* --- スマホの電話ボタン：画面の下に、まっすぐな帯で --- */
-@media (max-width:767px){
-body .fab-tel{left:0;right:0;bottom:0;min-height:60px;padding:0 20px env(safe-area-inset-bottom);border-radius:0;box-shadow:none}
-body .fab-tel:active{transform:none}
-body .ft{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
-}
 
 /* --- 下層ページ --- */
 body .phd{background:var(--c-pink);border-bottom:0}
