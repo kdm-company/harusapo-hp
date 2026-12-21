@@ -1,0 +1,56 @@
+/* ============================================
+   やさしい絵の案（2026-12-21）
+   9/6 の改修案のヒーロー（クリーム色の地＋やさしい絵）に戻し、
+   全体の書体・絵・角の丸みをその絵柄にそろえる。
+   brushup.css・blend.css のあとに読む。
+   ============================================ */
+:root{
+--font-maru:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Yu Gothic Medium","Yu Gothic",Meiryo,sans-serif;
+--font-sans:var(--font-maru);
+--r-pic:18px;
+}
+body{font-family:var(--font-maru);font-weight:500}
+body .fv h1,body .cta-txt h2,body .btxt,body .ft-name{font-family:var(--font-maru)}
+h1,h2,h3,summary,.btn,.gnav>a{font-weight:700}
+
+/* ---------- ヒーロー：左に言葉、右にやさしい絵 ---------- */
+body .fv.fv-art{display:block;min-height:0;padding:0 0 40px;background:var(--color-background);text-align:left}
+body .fv.fv-art::before,body .fv.fv-art::after,body .fv.fv-art .fv-inner::before{content:none}
+.fv-visual{position:relative;margin:0 0 4px;overflow:hidden}
+.fv-visual img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,#000 82%,transparent 100%)}
+body .fv.fv-art .fv-inner{display:block;position:relative;width:auto;max-width:none;margin:0;padding:0 24px}
+body .fv.fv-art h1{margin:0 0 16px;font-size:min(34px,8.6vw);line-height:1.5;letter-spacing:.04em;white-space:normal;color:var(--color-text);text-wrap:initial}
+body .fv.fv-art .fv-main{display:block}
+body .fv.fv-art h1 br{display:none}
+body .fv.fv-art .fv-accent{display:block;margin-top:10px;font-size:min(19px,5vw);line-height:1.7;letter-spacing:.06em;color:var(--c-head)}
+body .fv.fv-art .fv-sub{margin:0 0 22px;font-size:15px;font-weight:500;line-height:1.95;color:var(--color-text)}
+@media (min-width:600px) and (max-width:899px){
+.fv-visual img{width:min(100%,640px);margin-left:auto}
+body .fv.fv-art .fv-inner{padding:0 40px}
+}
+@media (min-width:900px){
+body .fv.fv-art{display:flex;align-items:center;min-height:clamp(520px,46vw,640px);padding:0}
+.fv-visual{position:absolute;right:0;bottom:0;width:min(60%,900px);margin:0}
+.fv-visual img{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10%);mask-image:linear-gradient(90deg,transparent 0,#000 10%)}
+body .fv.fv-art .fv-inner{width:min(100% - 100px,1080px);margin:0 auto;padding:0}
+body .fv.fv-art h1{font-size:clamp(36px,3.7vw,48px);line-height:1.55;margin-bottom:22px}
+body .fv.fv-art .fv-main .nb:first-child{display:block}
+body .fv.fv-art .fv-accent{margin-top:14px;font-size:clamp(18px,1.7vw,21px)}
+body .fv.fv-art .fv-accent .nb{display:inline}
+body .fv.fv-art .fv-sub{font-size:16px;margin-bottom:28px}
+}
+
+/* ---------- 絵と写真 ---------- */
+/* 絵はクリーム色の地にそのまま置く（枠を付けない）。写真は角を丸くする */
+body .help-item img{border-radius:0;aspect-ratio:4/3;object-fit:contain}
+body .help-item figure.ph img{border-radius:var(--r-pic);aspect-ratio:3/2;object-fit:cover}
+body .flow-photo img{border-radius:var(--r-pic)}
+@media (max-width:767px){
+body .help-item img{width:min(100%,360px);margin:0 auto}
+body .help-item figure.ph img{width:100%}
+}
+
+/* ---------- 角の丸み・見出しをそろえる ---------- */
+body .worry-list,body .faq-list,body .col-card,body .card{border-radius:var(--r-pic)}
+body .hd{letter-spacing:.08em}
+body .cta-txt h2{letter-spacing:.06em}
