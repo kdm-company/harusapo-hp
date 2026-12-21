@@ -49,6 +49,7 @@ body .help-item img{aspect-ratio:3/2}
 }
 /* 最後の呼びかけ：水彩の景色を、同じ絵柄の町の絵に */
 body .cta-panel{background:#FDF6E6 url(img/art-town.webp) no-repeat right bottom/min(130%,520px) auto;border-radius:22px;padding:34px 24px min(68vw,300px)}
+body .cta-slim .cta-panel{min-height:0;padding:34px 24px min(68vw,300px)}
 @media (min-width:768px){
 body .cta-panel{background-position:right center;background-size:auto 128%;padding:56px}
 body .cta-slim .cta-panel{padding:76px 56px}
@@ -61,3 +62,8 @@ body .cta-txt h2{letter-spacing:.06em}
 /* フッターの「お問い合わせはこちら」を1行に */
 body .ft-mail{white-space:nowrap}
 @media (min-width:768px) and (max-width:899px){body .ft-mail{font-size:14px;letter-spacing:.02em}}
+/* 下層ページ：小さい文字・薄い色・行頭の小さい字を直す */
+body{line-break:strict}
+body .crumb,body .crumb a{font-size:14px}
+body .info dt,body .agree a{color:var(--c-head)}
+body .info dd{word-break:auto-phrase}
