@@ -179,5 +179,16 @@
 var b=document.getElementById('menuBtn'),n=document.getElementById('gnav');
 b.addEventListener('click',function(){var o=document.body.classList.toggle('nav-open');b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'閉じる':'メニュー');});
 n.addEventListener('click',function(e){if(e.target.tagName==='A'){document.body.classList.remove('nav-open');b.setAttribute('aria-expanded','false');}});
+// フォーム：送信できたら、サイトの「送信できました」ページへ移る（FormSubmit の英語のページを見せない）。うまくいかないときは、ふつうの送信に切り替える
+var f=document.querySelector('form[action^="https://formsubmit.co/"]');
+if(f&&window.fetch&&window.FormData){f.addEventListener('submit',function(e){
+ e.preventDefault();if(f.dataset.busy)return;f.dataset.busy='1';
+ var s=f.querySelector('button[type=submit]');if(s)s.disabled=true;
+ fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)})
+  .then(function(r){return r.json();})
+  .then(function(j){if(String(j.success)!=='true')throw new Error(j.message);location.href='/thanks';})
+  .catch(function(){f.submit();});
+});
+window.addEventListener('pageshow',function(){delete f.dataset.busy;var s=f.querySelector('button[type=submit]');if(s)s.disabled=false;});}
 </script>
 </body></html>
