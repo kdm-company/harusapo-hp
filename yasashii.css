@@ -58,3 +58,6 @@ body .cta-slim .cta-panel{padding:76px 56px}
 body .worry-list,body .faq-list,body .col-card,body .card{border-radius:var(--r-pic)}
 body .hd{letter-spacing:.08em}
 body .cta-txt h2{letter-spacing:.06em}
+/* フッターの「お問い合わせはこちら」を1行に */
+body .ft-mail{white-space:nowrap}
+@media (min-width:768px) and (max-width:899px){body .ft-mail{font-size:14px;letter-spacing:.02em}}
