@@ -68,3 +68,32 @@ body .crumb,body .crumb a{font-size:14px}
 body .info dt,body .agree a{color:var(--c-head)}
 body .info dd{word-break:auto-phrase}
 body .prose a{color:var(--c-head)}
+
+/* ============================================
+   スマホのバランス直し（2026-12-21）
+   ============================================ */
+@media (max-width:599px){
+/* ヒーロー：絵の下に間をあけ、言葉を中央にそろえる（下の見出しと同じ中央揃え） */
+body .fv.fv-art{padding-bottom:48px;text-align:center}
+.fv-visual{margin-bottom:20px}
+body .fv.fv-art .fv-inner{padding:0 20px}
+body .fv.fv-art h1{font-size:min(30px,7.8vw);line-height:1.55;margin-bottom:14px}
+body .fv.fv-art .fv-main .nb:first-child{display:block}
+body .fv.fv-art .fv-accent{margin-top:10px;font-size:min(18px,4.7vw)}
+body .fv.fv-art .fv-sub{margin-bottom:24px}
+}
+@media (max-width:767px){
+/* 最後の呼びかけ：言葉もボタンも絵も中央にそろえる */
+body .cta{padding:56px 20px 40px;background:#FDF6E6}
+body .cta-panel,body .cta-slim .cta-panel{display:block;min-height:0;padding:0;background:none;border-radius:0;text-align:center}
+body .cta-panel::after{content:"";display:block;width:min(86%,320px);aspect-ratio:736/768;margin:22px auto 0;background:url(img/art-town-sp.webp) center/contain no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+body .cta-txt{width:100%;max-width:none}
+body .cta-txt h2{margin-bottom:22px}
+body .cta-line{margin-top:10px}
+/* できること：絵・写真を先に、言葉をその下に（見出し→絵→言葉の順でそろえる） */
+body .help-item,body .help-item.rev{gap:14px;padding:24px 0 26px}
+body .help-item figure,body .help-item.rev figure{order:1}
+body .help-item .help-txt,body .help-item.rev .help-txt{order:2}
+}
+/* ボタンの形をそろえる（呼びかけのボタンも丸い形に） */
+body .cta .btn-cta{border-radius:999px}
