@@ -1,0 +1,202 @@
+/* ============================================
+   ブラッシュアップ（2026-12）
+   色は今のパレットのまま。文言・ページ構成・順番は変えない。
+   ねらい：読みやすく（文字を大きく・濃く・ゴシックに）、飾りを減らし、実写真を入れる。
+   すべてのページで、いちばん最後に読み込む。
+   ============================================ */
+:root{
+--font-sans:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic Medium","Yu Gothic","Noto Sans JP",Meiryo,sans-serif;
+--font-serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;
+}
+
+/* --- 文字：本文はゴシック。明朝はヒーローと最後の呼びかけだけ --- */
+body{font-family:var(--font-sans);font-size:16px;line-height:1.9;letter-spacing:.04em}
+.fv h1,.cta-txt h2{font-family:var(--font-serif)}
+.btn-cta{background:var(--color-cta)}
+.btn-cta:hover{background:#A34F49}
+
+/* --- セクションの間と見出し（横の細い線は外す） --- */
+.sec{padding:64px 0}
+.hd{font-size:22px;font-weight:700;letter-spacing:.08em;line-height:1.6;margin-bottom:28px}
+.hd span{padding:0}
+.hd span::before,.hd span::after{content:none}
+
+/* --- ヒーロー：キャッチを大きく、支える一文を足す --- */
+.fv h1{font-size:24px;line-height:1.75;letter-spacing:.1em;margin-bottom:14px}
+.fv-accent{color:var(--color-cta)}
+.fv-sub{position:relative;margin:0 0 24px;font-size:15px;line-height:1.9;font-weight:600;color:var(--color-text)}
+
+/* --- こんなことありませんか：1枚の白い面に、線で区切って並べる --- */
+body .worry-list{display:block;max-width:820px;margin:0 auto;padding:4px 20px;background:var(--color-white);border:1px solid var(--color-border);border-radius:14px}
+body .worry-list li{display:block;padding:18px 0;background:none;border:0;border-radius:0;box-shadow:none;text-align:left}
+body .worry-list li:hover{box-shadow:none;transform:none}
+body .worry-list li+li{border-left:0;border-top:1px solid var(--color-border)}
+body .worry-list .w-txt{text-align:left}
+.worry-list h3{font-size:18px;font-weight:700;letter-spacing:.04em;line-height:1.6}
+body .worry-list .w-txt p{margin-top:4px;font-size:16px;line-height:1.8;color:var(--color-text)}
+.worry-close{margin-top:28px;font-size:17px;font-weight:700;letter-spacing:.06em}
+
+/* --- できること3つ：にじみの背景と番号を外し、写真と文字をはっきり分ける --- */
+.sec.help{overflow:visible}
+.sec.help::before,.sec.help::after{content:none}
+body .help-item{min-height:0;border:1px solid var(--color-border);box-shadow:none}
+body .help-item:hover{box-shadow:none;transform:none}
+body .help-item+.help-item{margin-top:16px}
+body .help-item figure,body .help-item.rev figure{position:relative;width:42%;-webkit-mask-image:none;mask-image:none}
+body .help-item img{aspect-ratio:4/3}
+body .help-item .help-txt,body .help-item.rev .help-txt{margin:0;padding:18px 16px}
+body .help-item .help-txt::before,body .help-item:not(.rev) .help-txt::before{content:none}
+.help-txt h3{font-size:18px;font-weight:700;line-height:1.6;margin:0 0 6px;letter-spacing:.04em}
+body .help-txt p{font-size:15px;line-height:1.8;color:var(--color-text)}
+
+/* 写真の説明（お部屋の一例・相談室） */
+.help-item figcaption,.flow-photo figcaption{position:absolute;left:10px;bottom:10px;padding:1px 10px;border-radius:999px;background:rgba(255,255,255,.9);font-size:12px;line-height:1.8;letter-spacing:.04em;color:var(--color-text)}
+
+/* --- 相談の流れ：相談室の写真と、番号つきの手順 --- */
+.sec.flow{background:var(--color-background-mist)}
+.flow-grid{display:grid;gap:24px;max-width:960px;margin:0 auto}
+.flow-photo{position:relative;border-radius:14px;overflow:hidden}
+.flow-photo img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+body .flow-list{display:grid;grid-template-columns:1fr;gap:0}
+body .flow-list li{display:flex;flex-direction:row;align-items:flex-start;gap:16px;padding:16px 0;text-align:left}
+body .flow-list li+li{border-top:1px solid var(--color-border)}
+body .flow-list li::before{content:counter(fl);flex:none;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--color-cta);background:var(--color-white);color:var(--color-cta);font-size:16px;font-weight:700;line-height:1;letter-spacing:0}
+body .flow-list li:not(:last-child)::after{content:none}
+.flow-list h3{font-size:18px;font-weight:700;line-height:1.6;margin:3px 0 2px;letter-spacing:.04em}
+body .flow-list p{font-size:16px;line-height:1.8;color:var(--color-text)}
+
+/* --- よくある質問：幅を上の箱とそろえ、答えを読みやすく --- */
+body .faq-list{max-width:820px;margin:0 auto}
+.faq-list summary{min-height:60px;font-size:16px;font-weight:700;line-height:1.7}
+body .faq-list details p{font-size:16px;color:var(--color-text)}
+
+/* --- 新着記事 --- */
+.col-card h3{font-size:17px;font-weight:700}
+.col-card p{font-size:15px}
+.col-card time{font-size:13px}
+.col-card .col-go{font-size:14px}
+
+/* --- 最後の呼びかけ --- */
+.cta-txt h2{font-size:22px;letter-spacing:.08em}
+
+/* --- フッター：どのページ・どの幅でも同じ印 --- */
+body .ft-brand img{display:none}
+body .ft-logo{display:flex;align-items:center;gap:11px;margin-bottom:10px}
+
+/* --- 下層ページ：見出しの帯の光の飾りを外し、文字を大きく --- */
+.phd{background:var(--color-background-cream);box-shadow:none}
+.phd::before,.phd::after{content:none}
+.phd h1{font-weight:700;letter-spacing:.06em}
+.phd .lead{font-size:16px;color:var(--color-text)}
+.info dt{font-size:14px}
+.info dd{font-size:16px}
+.info .note{font-size:14px}
+.prose h2{margin-top:36px;font-size:20px;font-weight:700;line-height:1.6}
+.prose p,.prose li{font-size:16px;line-height:2}
+.art-lead{font-size:17px;line-height:2}
+.way h3{font-size:18px;font-weight:700}
+.way p{font-size:15px;color:var(--color-text)}
+.hint{font-size:14px}
+.agree{font-size:15px}
+.field>label,.field legend{font-size:15px}
+.choice label{font-size:15px}
+
+@media (min-width:768px){
+.sec{padding:96px 0}
+.hd{font-size:28px;margin-bottom:44px}
+.fv h1{font-size:32px}
+.fv-sub{font-size:17px;margin-bottom:28px}
+body .worry-list{padding:8px 36px}
+body .worry-list li{padding:22px 0}
+body .worry-list .w-txt{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:baseline}
+.worry-list h3{font-size:20px}
+body .worry-list .w-txt p{margin-top:0}
+body .help-item{max-width:960px;margin-left:auto;margin-right:auto}
+body .help-item+.help-item{margin-top:24px}
+body .help-item figure,body .help-item.rev figure{width:46%}
+body .help-item .help-txt,body .help-item.rev .help-txt{padding:32px 48px}
+.help-txt h3{font-size:24px;margin-bottom:10px}
+body .help-txt p{font-size:17px}
+.help-item figcaption,.flow-photo figcaption{left:14px;bottom:14px;font-size:13px}
+.flow-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+body .flow-list li{padding:18px 0}
+.flow-list h3{font-size:20px}
+.faq-list summary{font-size:17px}
+.cta-txt h2{font-size:28px}
+.phd h1{font-size:34px}
+}
+@media (min-width:1024px){
+.fv h1{font-size:36px}
+}
+
+/* --- 追加の調整 --- */
+/* キャッチは2行のまま。スマホでも勝手に折らない */
+.fv h1{font-size:min(22px,5.5vw);letter-spacing:.06em;white-space:nowrap}
+.fv-inner{max-width:none}
+/* スマホの「できること」は、写真を上・文字を下に（見出しを途中で折らない） */
+@media (max-width:767px){
+body .help-item,body .help-item.rev{flex-direction:column}
+body .help-item figure,body .help-item.rev figure{width:100%}
+body .help-item img{aspect-ratio:2/1}
+body .help-item .help-txt,body .help-item.rev .help-txt{padding:16px 18px 18px}
+}
+/* 新着記事の幅を、ほかの箱とそろえる */
+body .col-list{max-width:820px}
+/* フッター：水玉のぼかしを外し、印と名前を縦に組む */
+.ft::before{content:none}
+.ft-name{display:flex;flex-direction:column;font-family:"Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--color-text)}
+.ft-name-main{font-size:20px;font-weight:600;letter-spacing:.1em;line-height:1.25}
+.ft-name-sub{font-size:11px;letter-spacing:.08em;line-height:1.4;color:var(--color-text-secondary)}
+.ft-mark{width:46px;height:46px}
+body .ft-office{font-size:14px;color:var(--color-text)}
+body .ft-small{font-size:13px}
+.ft .copy{font-size:12px}
+@media (min-width:768px){
+.fv h1{font-size:32px;letter-spacing:.1em}
+}
+@media (min-width:1024px){
+.fv h1{font-size:36px}
+}
+
+/* ============================================
+   案B：ヒーローを実写真（お部屋）にする（index-b.html だけ）
+   ============================================ */
+.fv.fv-photo{display:flex;align-items:center;justify-content:center;min-height:78svh;padding:72px 20px;background:#3a3633 url(img/photo-room.webp) 14% center/cover no-repeat;text-align:center}
+.fv.fv-photo::before{content:"";position:absolute;inset:0;width:auto;height:auto;border-radius:0;transform:none;filter:none;-webkit-mask-image:none;mask-image:none;background:rgba(40,36,33,.46)}
+.fv.fv-photo::after{content:none}
+.fv.fv-photo .fv-inner::before{content:none}
+.fv.fv-photo h1,.fv.fv-photo .fv-sub{color:var(--color-white)}
+.fv.fv-photo .fv-accent{color:var(--color-corporate-pink)}
+.fv-cap{position:absolute;right:12px;bottom:10px;z-index:1;font-size:12px;letter-spacing:.04em;color:var(--color-white)}
+@media (min-width:900px){
+.fv.fv-photo{justify-content:flex-start;min-height:560px;padding:0;background:var(--color-background-cream);text-align:left}
+.fv.fv-photo::before{inset:0 0 0 42%;background:url(img/photo-room.webp) center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 14%,#000 38%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 14%,#000 38%)}
+.fv.fv-photo .fv-inner{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+.fv.fv-photo h1,.fv.fv-photo .fv-sub{color:var(--color-text)}
+.fv.fv-photo .fv-accent{color:var(--color-cta)}
+.fv-cap{right:16px;bottom:12px;padding:1px 10px;border-radius:999px;background:rgba(255,255,255,.9);color:var(--color-text);font-size:13px}
+}
+
+/* 言葉の途中で折らない */
+.nb{display:inline-block}
+h1,h2,h3,summary,.worry-close,.fv-sub{word-break:auto-phrase}
+/* 記事：段落の間をあけ、見出しの左の色の棒を外す */
+.prose p+p{margin-top:1em}
+.prose h2{border-left:0;padding-left:0}
+.prose h2::before{content:none}
+/* 小さい文字・薄い文字を直す */
+body .btxt-sub{font-size:11px}
+body .ft-small,body .ft-small a{font-size:14px}
+body .ft .copy,body .ft .copy a{font-size:14px;opacity:1;color:var(--color-text-secondary)}
+/* 写真の説明は、札にせず文字だけで */
+.help-item figcaption{padding:0;background:none;color:var(--color-text)}
+.flow-photo figcaption{padding:0;background:none;color:var(--color-white)}
+@media (min-width:900px){.fv-cap{padding:0;background:none}}
+/* 写真の説明：写真の上に重ねず、そばに小さく書く */
+body .help-txt .ph-note{margin-top:10px;font-size:13px;color:var(--color-text-secondary)}
+.flow-photo{border-radius:0;overflow:visible}
+.flow-photo img{border-radius:14px}
+.flow-photo figcaption{position:static;margin-top:8px;font-size:13px;color:var(--color-text-secondary)}
+/* 案B：スマホは写真の上の文字が読めるよう、幕を少し濃く */
+.fv.fv-photo::before{background:rgba(40,36,33,.6)}
+@media (min-width:900px){.fv.fv-photo::before{background:url(img/photo-room.webp) center/cover no-repeat}.fv-cap{padding:1px 10px;background:rgba(255,255,255,.9)}}
