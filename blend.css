@@ -1,0 +1,97 @@
+/* ============================================
+   合わせ案（2026-12）
+   9/6 の改修案の良いところ（あたたかい地の色・色の帯・赤茶の見出し・まっすぐな細い線）と、
+   案B（実写真のヒーロー・読みやすい文字）を合わせる。文言は今のまま。
+   すべてのページで、brushup.css のあとに読み込む。
+   ============================================ */
+:root{
+--color-background:#FFF9EC;
+--color-border:#DECEBD;
+--color-text:#4B443C;
+--color-text-secondary:#6B6158;
+--color-accent:#D88477;
+--c-head:#AE594E;
+--c-teal:#47786D;
+--c-pink:#FBE5D8;
+--c-mist:#EDF2E9;
+--c-foot:#F2DCCD;
+--c-paper:#FFFDF6;
+--c-rule:rgba(75,68,60,.2);
+}
+
+/* --- ヘッダー：地の色とひと続きに。メニューは色の線で --- */
+body .hdr{background:var(--color-background);-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:0}
+body .btxt-main{color:var(--c-head)}
+@media (min-width:768px){
+body .gnav{gap:26px}
+body .gnav>a{min-height:0;padding:8px 0 5px;border-bottom:2px solid var(--color-accent);font-weight:700;white-space:nowrap}
+body .gnav>a[aria-current]{color:var(--c-head)}
+body .gnav-cta{margin-left:6px}
+}
+@media (max-width:767px){
+body .gnav{justify-content:flex-start;align-items:stretch;gap:0;padding:88px 28px 40px;background:var(--color-background);overflow:auto}
+body .gnav>a{display:flex;min-height:0;padding:18px 0;border-bottom:1px solid var(--color-border);font-size:17px;font-weight:700}
+body .gnav>a[aria-current]{border-bottom:1px solid var(--color-border);color:var(--c-head)}
+body .gnav-cta{display:grid;gap:10px;margin-top:28px;text-align:center}
+body .gnav-cta .btn{min-height:54px}
+body .gnav-line{justify-content:center;margin-top:0;font-size:15px}
+}
+
+/* --- 見出しの色 --- */
+body .hd{color:var(--c-head)}
+body .sec.flow .hd{color:var(--c-teal)}
+
+/* --- ヒーロー（実写真）：PC の左の地を、ページの地の色に --- */
+@media (min-width:900px){
+body .fv.fv-photo{background:var(--color-background)}
+}
+
+/* --- こんなことありませんか：桃色の帯に、白い1枚 --- */
+body .sec.worry{background:var(--c-pink)}
+body .worry-list{background:var(--c-paper);border:0}
+
+/* --- できること3つ：箱をやめ、まっすぐな線で区切る --- */
+body .help-item,body .help-item.rev{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;max-width:880px;margin:0 auto;padding:26px 0;background:none;border:0;border-top:1px solid var(--color-border);border-radius:0;overflow:visible}
+body .help-item+.help-item{margin-top:0}
+body .help-item:last-child{border-bottom:1px solid var(--color-border)}
+body .help-item figure,body .help-item.rev figure{order:2;width:100%}
+body .help-item img{height:auto;aspect-ratio:2/1;border-radius:12px}
+body .help-item .help-txt,body .help-item.rev .help-txt{order:1;margin:0;padding:0}
+@media (min-width:768px){
+body .help-item,body .help-item.rev{grid-template-columns:minmax(0,1fr) 320px;gap:48px;align-items:center;padding:34px 0}
+body .help-item img{aspect-ratio:3/2}
+}
+
+/* --- 相談の流れ：うす緑の帯。番号は白い丸、点線でつなぐ --- */
+body .sec.flow{background:var(--c-mist)}
+body .flow-list li{gap:18px;padding:0 0 28px}
+body .flow-list li:last-child{padding-bottom:0}
+body .flow-list li+li{border-top:0}
+body .flow-list li::before{content:counter(fl,decimal-leading-zero);width:46px;height:46px;border:0;background:var(--c-paper);color:var(--c-teal);font-size:17px}
+body .flow-list li:not(:last-child)::after{content:"";position:absolute;left:22px;right:auto;top:52px;bottom:6px;width:0;height:auto;border-top:0;border-left:2px dotted #A9C0B3;opacity:1}
+body .flow-list h3{margin-top:7px}
+
+/* --- よくある質問 --- */
+body .faq-list{background:var(--c-paper)}
+
+/* --- 新着記事：桃色の帯 --- */
+body .sec.column-sec{background:var(--c-pink)}
+body .col-card{background:var(--c-paper);border:0;box-shadow:none}
+body .col-more a{border-bottom:2px solid var(--color-accent)}
+
+/* --- フッター：色の面で区切る --- */
+body .ft{background:var(--c-foot)}
+body .ft-name-main{color:var(--c-head)}
+body .ft-nav a,body .ft-nav a:nth-child(2){border-color:var(--c-rule)}
+
+/* --- スマホの電話ボタン：画面の下に、まっすぐな帯で --- */
+@media (max-width:767px){
+body .fab-tel{left:0;right:0;bottom:0;min-height:60px;padding:0 20px env(safe-area-inset-bottom);border-radius:0;box-shadow:none}
+body .fab-tel:active{transform:none}
+body .ft{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+}
+
+/* --- 下層ページ --- */
+body .phd{background:var(--c-pink);border-bottom:0}
+body .phd h1{color:var(--c-head)}
+body .card,body .info>div{background:var(--c-paper)}
