@@ -1,0 +1,173 @@
+/* ============================================
+   やさしい絵の案（2026-12-21）
+   9/6 の改修案のヒーロー（クリーム色の地＋やさしい絵）に戻し、
+   全体の書体・絵・角の丸みをその絵柄にそろえる。
+   brushup.css・blend.css のあとに読む。
+   ============================================ */
+:root{
+--font-maru:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Yu Gothic Medium","Yu Gothic",Meiryo,sans-serif;
+--font-sans:var(--font-maru);
+--r-pic:18px;
+}
+body{font-family:var(--font-maru);font-weight:500}
+body .fv h1,body .cta-txt h2,body .btxt,body .ft-name{font-family:var(--font-maru)}
+h1,h2,h3,summary,.btn,.gnav>a{font-weight:700}
+
+/* ---------- 絵と写真 ---------- */
+/* 絵も写真も、同じ角の丸みの1枚として置く。写真は加工しない */
+body .flow-photo img{border-radius:var(--r-pic)}
+/* ---------- 角の丸み・見出しをそろえる ---------- */
+body .faq-list,body .card{border-radius:var(--r-pic)}
+body .hd{letter-spacing:.08em}
+body .cta-txt h2{letter-spacing:.06em}
+/* フッターの「お問い合わせはこちら」を1行に */
+body .ft-mail{white-space:nowrap}
+@media (min-width:768px) and (max-width:899px){body .ft-mail{font-size:14px;letter-spacing:.02em}}
+/* 下層ページ：小さい文字・薄い色・行頭の小さい字を直す */
+body{line-break:strict}
+body .crumb,body .crumb a{font-size:14px}
+body .info dt,body .agree a{color:var(--c-head)}
+body .info dd{word-break:auto-phrase}
+body .prose a{color:var(--c-head)}
+
+/* ============================================
+   2026-12-22 の直し
+   ============================================ */
+:root{--c-tel:#8F4036}
+
+/* ---------- ヒーロー：キャッチを真ん中に、町の景色がまわりを囲む ---------- */
+body .fv.fv-art{position:relative;display:flex;align-items:center;justify-content:center;min-height:0;padding:0;overflow:hidden;background:var(--color-background);text-align:center}
+body .fv.fv-art::before,body .fv.fv-art::after,body .fv.fv-art .fv-inner::before{content:none}
+.fv-visual{position:absolute;inset:0}
+.fv-visual img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 6%);mask-image:linear-gradient(180deg,transparent 0,#000 6%)}
+body .fv.fv-art .fv-inner{position:relative;z-index:1;display:block;width:100%;max-width:none;margin:0;padding:0 20px}
+body .fv.fv-art h1{margin:0;white-space:normal;color:var(--color-text);text-wrap:initial}
+body .fv.fv-art h1 br{display:none}
+body .fv.fv-art .fv-main,body .fv.fv-art .fv-main .nb:first-child,body .fv.fv-art .fv-accent{display:block}
+body .fv.fv-art .fv-accent{color:var(--c-head)}
+body .fv.fv-art .fv-sub{font-weight:700;color:var(--color-text)}
+@media (max-width:767px){
+body .fv.fv-art{align-items:flex-start;min-height:193vw}
+body .fv.fv-art .fv-inner{padding-top:44.5vw}
+body .fv.fv-art h1{font-size:min(33px,8.4vw);line-height:1.5;letter-spacing:.04em}
+body .fv.fv-art .fv-accent{margin-top:8px;font-size:min(17px,4.4vw);line-height:1.7;letter-spacing:.03em}
+body .fv.fv-art .fv-sub{margin:8px 0 16px;font-size:min(15px,4.1vw);line-height:1.85}
+}
+@media (min-width:480px) and (max-width:767px){
+body .fv.fv-art h1{font-size:8vw}
+body .fv.fv-art .fv-accent{font-size:4.1vw}
+body .fv.fv-art .fv-sub{margin:1.6vw 0 3.6vw;font-size:3.4vw}
+}
+@media (min-width:768px){
+.fv-visual img{object-position:50% 34%}
+body .fv.fv-art{min-height:min(52vw,900px)}
+body .fv.fv-art .fv-inner{padding-bottom:clamp(40px,7vw,120px)}
+body .fv.fv-art h1{font-size:clamp(28px,3.9vw,60px);line-height:1.5;letter-spacing:.04em}
+body .fv.fv-art .fv-accent{margin-top:10px;font-size:clamp(16px,1.75vw,25px);line-height:1.7}
+body .fv.fv-art .fv-sub{margin:12px 0 22px;font-size:clamp(14px,1.25vw,18px);line-height:1.9}
+}
+
+/* ---------- 電話のボタン：受話器と番号を入れた、まじめな形 ---------- */
+.tel-ic{display:block;flex:none;width:22px;height:22px;background:currentColor;-webkit-mask:var(--tel) center/contain no-repeat;mask:var(--tel) center/contain no-repeat;--tel:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M6.62 10.79c1.44 2.83 3.76 5.15 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.32.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z'/></svg>")}
+body .btn-tel{gap:14px;min-height:64px;padding:8px 28px 8px 22px;border-radius:10px;background:var(--c-tel);color:#fff;box-shadow:none;letter-spacing:.04em;white-space:nowrap}
+body .btn-tel:hover{background:#7A342B}
+.btn-tel .tel-ic{width:26px;height:26px}
+.tel-txt{display:grid;gap:1px;text-align:left;line-height:1.25}
+.tel-label{font-size:14px;letter-spacing:.08em}
+.tel-no{font-size:22px;letter-spacing:.03em;font-feature-settings:"tnum"}
+body .btn-tel-s{gap:8px;min-height:46px;padding:6px 18px 6px 14px;font-size:15px;border-radius:8px}
+.btn-tel-s .tel-ic{width:19px;height:19px}
+/* 右下の電話：受話器だけの丸いボタン */
+body .fab-tel{width:64px;height:64px;min-height:0;padding:0;gap:0;border:3px solid #fff;border-radius:50%;background:var(--c-tel);color:#fff;box-shadow:0 4px 14px rgba(75,40,34,.3)}
+.fab-tel .tel-ic{width:28px;height:28px}
+
+/* ---------- こんなことありませんか：1つずつ、はっきりした吹き出しに ---------- */
+.worry-box{display:grid;gap:18px;max-width:980px;margin:0 auto}
+.worry-art{width:min(52%,200px);margin:0 auto}
+.worry-art img{width:100%;height:auto}
+body .worry-list{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;max-width:none;margin:0;padding:0;background:none;border:0;border-radius:0}
+body .worry-list li,body .worry-list li+li{position:relative;display:block;padding:16px 20px 17px;background:#fff;border:0;border-radius:16px;text-align:left}
+body .worry-list h3{font-size:20px;line-height:1.5;color:var(--c-tel);letter-spacing:.03em}
+body .worry-list li p{margin-top:4px;font-size:16px;line-height:1.75;color:var(--color-text)}
+body .worry-close{margin-top:24px;font-size:19px;line-height:1.7}
+@media (max-width:767px){
+body .worry-list li:first-child::before{content:"";position:absolute;left:50%;top:-11px;margin-left:-11px;border:solid transparent;border-width:0 11px 12px;border-bottom-color:#fff}
+}
+@media (min-width:768px){
+.worry-box{grid-template-columns:minmax(0,34%) minmax(0,1fr);gap:44px;align-items:center}
+.worry-art{width:100%}
+body .worry-list{gap:16px}
+body .worry-list li,body .worry-list li+li{padding:22px 30px 23px}
+body .worry-list li::before{content:"";position:absolute;left:-13px;top:50%;margin-top:-10px;border:solid transparent;border-width:10px 14px 10px 0;border-right-color:#fff}
+body .worry-list h3{font-size:24px}
+body .worry-list li p{font-size:17px}
+body .worry-close{margin-top:34px;font-size:22px}
+}
+
+/* ---------- できること3つ：1枚の中で、矢印でつなぐ ---------- */
+.steps{--arrow:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12h13M12.5 6.5 18 12l-5.5 5.5'/></svg>");list-style:none;max-width:1080px;margin:0 auto;background:#fff;border:1px solid var(--color-border);border-radius:22px}
+.steps li{position:relative}
+.steps img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.steps h3{font-size:18px;line-height:1.5;letter-spacing:.02em;color:var(--color-text)}
+.steps p{text-wrap:balance;word-break:auto-phrase;margin-top:4px;font-size:15px;line-height:1.7;color:var(--color-text)}
+.steps .ph-note{margin-top:2px;font-size:14px;color:var(--color-text-secondary)}
+.steps li:not(:last-child)::after{content:"";position:absolute;z-index:1;width:38px;height:38px;border-radius:50%;background:var(--c-teal) var(--arrow) center/22px no-repeat}
+@media (max-width:767px){
+.steps{padding:16px 16px}
+.steps li{display:grid;grid-template-columns:min(37%,150px) minmax(0,1fr);gap:14px;align-items:center}
+.steps li+li{margin-top:52px}
+.steps li:not(:last-child)::after{left:50%;bottom:-45px;margin-left:-19px;transform:rotate(90deg)}
+.steps li:not(:last-child)::before{content:"";position:absolute;left:0;right:0;bottom:-27px;border-top:2px dotted #B9CEC4}
+}
+@media (min-width:768px){
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(44px,5.4vw,64px);padding:clamp(24px,3vw,36px)}
+.steps-txt{margin-top:18px;text-align:center}
+.steps h3{font-size:clamp(18px,1.7vw,21px)}
+.steps p{margin-top:6px;font-size:16px}
+.steps li:not(:last-child)::after{right:calc(clamp(44px,5.4vw,64px)/-2 - 21px);top:calc((min(100vw,1120px) - 200px)/3*.375);margin-top:-12px;width:42px;height:42px}
+}
+
+/* ---------- 新着記事：note の記事カードの並べ方 ---------- */
+body .col-list{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;max-width:1080px}
+body .col-card{display:flex;flex-direction:column;width:100%;max-width:420px;padding:0;overflow:hidden;background:#fff;border:1px solid rgba(75,68,60,.12);border-radius:12px;box-shadow:none}
+body .col-card .col-thumb{width:100%;aspect-ratio:1.91/1;margin:0;border-radius:0;object-fit:cover}
+body .col-card h3{margin:0;padding:14px 16px 0;font-size:17px;line-height:1.6;letter-spacing:.01em;text-wrap:pretty}
+.col-meta{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:9px;align-items:center;margin-top:auto;padding:14px 16px 16px;line-height:1.4}
+body .col-meta .bmark{grid-row:1/3;width:28px;height:28px;border-radius:50%}
+.col-by{font-size:14px;font-weight:700;color:var(--color-text)}
+body .col-meta time{font-size:14px;letter-spacing:.02em;color:var(--color-text-secondary)}
+@media (min-width:768px){body .col-card{width:calc((100% - 40px)/3);min-width:300px}}
+
+/* ---------- 最後の呼びかけ：低い横長のバナー ---------- */
+body .sec.cta{padding:36px 20px;background:var(--c-pink)}
+body .cta-panel,body .cta-slim .cta-panel{display:flex;align-items:center;max-width:1080px;min-height:0;margin:0 auto;padding:22px 20px;border-radius:18px;background:#FDF6E6 url(img/art-town-sp.webp) no-repeat right -34px bottom -10px/190px auto;text-align:left}
+body .cta-txt{width:100%;max-width:none}
+body .cta-txt h2{margin:0 0 14px;font-size:min(18px,4.7vw);line-height:1.7;letter-spacing:.02em;text-align:left;text-wrap:initial}
+body .cta-line{margin-top:8px;font-size:14px}
+body .cta .btn-cta{border-radius:10px;background:var(--c-tel)}
+@media (min-width:768px){
+body .sec.cta{padding:52px 40px}
+body .cta-panel,body .cta-slim .cta-panel{padding:34px 48px;background:#FDF6E6 url(img/art-town.webp) no-repeat right 42%/62% auto}
+body .cta-txt h2{margin-bottom:18px;font-size:clamp(22px,2.3vw,27px)}
+}
+body .sec.column-sec{padding-bottom:20px}
+@media (max-width:767px){
+body .cta .btn-tel{gap:10px;min-height:56px;padding:6px 18px 6px 14px}
+.cta .btn-tel .tel-ic{width:22px;height:22px}
+.cta .tel-no{font-size:18px}
+body .cta-panel,body .cta-slim .cta-panel{padding:20px 18px;background-size:158px auto;background-position:right -26px bottom -8px}
+}
+/* お悩みの絵の余白・ボタンの赤をそろえる */
+@media (max-width:767px){
+body .sec.worry .hd{margin-bottom:14px}
+.worry-art{width:min(64%,250px)}
+.worry-art img{aspect-ratio:10/7;object-fit:cover;object-position:50% 56%}
+}
+body .btn-cta{background:var(--c-tel)}
+body .btn-cta:hover{background:#7A342B}
+.worry-art img{-webkit-mask-image:linear-gradient(90deg,transparent 1%,#000 10%,#000 90%,transparent 99%),linear-gradient(180deg,transparent 1%,#000 10%,#000 90%,transparent 99%);mask-image:linear-gradient(90deg,transparent 1%,#000 10%,#000 90%,transparent 99%),linear-gradient(180deg,transparent 1%,#000 10%,#000 90%,transparent 99%);-webkit-mask-composite:source-in;mask-composite:intersect}
+@media (max-width:767px){.worry-art img{aspect-ratio:5/4;object-position:50% 88%}}
+/* 小さいスマホ：葉と言葉、町の絵とリンクが重ならないように */
+@media (max-width:374px){
+body .cta-panel,body .cta-slim .cta-panel{background-size:122px auto}
+}
