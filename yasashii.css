@@ -163,3 +163,11 @@ body .btn-cta{background:var(--c-tel)}
 body .btn-cta:hover{background:#7A342B}
 @media (min-width:1500px){body .fv.fv-art{min-height:min(48vw,860px)}}
 .worry-art img{-webkit-mask-image:linear-gradient(90deg,transparent 1%,#000 10%,#000 90%,transparent 99%),linear-gradient(180deg,transparent 1%,#000 10%,#000 90%,transparent 99%);mask-image:linear-gradient(90deg,transparent 1%,#000 10%,#000 90%,transparent 99%),linear-gradient(180deg,transparent 1%,#000 10%,#000 90%,transparent 99%);-webkit-mask-composite:source-in;mask-composite:intersect}
+@media (max-width:767px){.worry-art img{aspect-ratio:5/4;object-position:50% 88%}}
+/* 小さいスマホ：葉と言葉、町の絵とリンクが重ならないように */
+@media (max-width:374px){
+body .fv.fv-art{min-height:196vw}
+body .fv.fv-art .fv-inner{padding:18px 12px 0}
+body .fv.fv-art .fv-sub{font-size:14px;letter-spacing:.02em}
+body .cta-panel,body .cta-slim .cta-panel{background-size:122px auto}
+}
