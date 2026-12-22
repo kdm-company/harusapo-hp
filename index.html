@@ -54,18 +54,18 @@
   <a href="/about">事務所について</a>
   <a href="/column">コラム</a>
   <a href="/contact">お問い合わせ</a>
-  <div class="gnav-cta"><a class="btn btn-cta" href="tel:0672203387">電話する</a><a class="gnav-line" href="https://lin.ee/ubh5qsT">つながらないときはLINE</a></div>
+  <div class="gnav-cta"><a class="btn btn-tel btn-tel-s" href="tel:0672203387"><span class="tel-ic" aria-hidden="true"></span>電話する</a><a class="gnav-line" href="https://lin.ee/ubh5qsT">つながらないときはLINE</a></div>
  </nav>
- <a class="hdr-tel btn btn-cta" href="tel:0672203387">電話する</a>
+ <a class="hdr-tel btn btn-tel btn-tel-s" href="tel:0672203387"><span class="tel-ic" aria-hidden="true"></span>電話する</a>
  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="gnav" aria-label="メニュー"><span class="mline"></span></button>
 </header>
 
 <section class="fv fv-art">
-<div class="fv-visual"><img src="img/hero-community.webp" alt="相談や住まいを通じて、暮らしを支え合う街のイラスト" width="1536" height="1024" fetchpriority="high" decoding="async"></div>
+<picture class="fv-visual"><source media="(max-width:767px)" srcset="img/hero-sp-art.webp" width="768" height="1376"><img src="img/hero-pc-art.webp" alt="家や木のある町で、相談をしている人たちのイラスト" width="1376" height="768" fetchpriority="high" decoding="async"></picture>
 <div class="fv-inner">
 <h1><span class="fv-main"><span class="nb">お金や家が</span><span class="nb">なくても</span><span class="nb">大丈夫</span></span><br><span class="fv-accent"><span class="nb">あなたの一歩を</span><span class="nb">お手伝いします</span></span></h1>
 <p class="fv-sub">生活保護の手続きを代わりにします。<br>相談は無料です。</p>
-<a class="btn btn-cta btn-lg fv-tel" href="tel:0672203387">電話する<span class="ic ic-arrow"></span></a>
+<a class="btn btn-tel fv-tel" href="tel:0672203387"><span class="tel-ic" aria-hidden="true"></span><span class="tel-txt"><span class="tel-label">電話する</span><span class="tel-no">06-7220-3387</span></span></a>
 <a class="btn btn-cta btn-lg fv-contact" href="/contact">問い合わせ<span class="ic ic-arrow"></span></a>
 </div>
 </section>
@@ -73,36 +73,41 @@
 <section class="sec worry">
  <div class="wrap">
   <h2 class="hd"><span>こんなことありませんか</span></h2>
-  <ul class="worry-list">
-   <li><div class="w-txt"><h3>家賃が払えない</h3><p>今月の支払いができない。<span class="nb">引っ越すお金もない。</span></p></div></li>
-   <li><div class="w-txt"><h3>今日、食べるお金がない</h3><p>財布に残りがない。<span class="nb">頼れる人もいない。</span></p></div></li>
-   <li><div class="w-txt"><h3>役所に行ったけど、断られた</h3><p>窓口でうまく話せなかった。<span class="nb">一人ではむずかしい。</span></p></div></li>
-  </ul>
-  <p class="worry-close">大丈夫です。まず話を聞かせてください。</p>
+  <div class="worry-box">
+   <figure class="worry-art"><img src="img/art-nayami.webp" alt="封筒と空の財布を前に、考えこんでいる人のイラスト" width="800" height="800" loading="lazy" decoding="async"></figure>
+   <ul class="worry-list">
+    <li><h3>家賃が払えない</h3><p>今月の支払いができない。<span class="nb">引っ越すお金もない。</span></p></li>
+    <li><h3>今日、食べるお金がない</h3><p>財布に残りがない。<span class="nb">頼れる人もいない。</span></p></li>
+    <li><h3>役所に行ったけど、<span class="nb">断られた</span></h3><p>窓口でうまく話せなかった。<span class="nb">一人ではむずかしい。</span></p></li>
+   </ul>
+  </div>
+  <p class="worry-close">大丈夫です。<span class="nb">まず話を聞かせてください。</span></p>
  </div>
 </section>
 
 <section class="sec help">
  <div class="wrap">
   <h2 class="hd"><span>できること3つ</span></h2>
-  <div class="help-item">
-   <figure><img src="img/art-tetsuzuki.webp" alt="机の上で書類を代わりに書いているイラスト" width="1040" height="777" decoding="async"></figure>
-   <div class="help-txt"><h3>手続きを代わりにします</h3><p>書類の書き方が分からなくても大丈夫です。</p></div>
-  </div>
-  <div class="help-item rev">
-   <figure class="ph"><img src="img/photo-room.webp" alt="ご紹介できるお部屋の一例。窓のある洋室と小さなキッチン" width="1400" height="788" loading="lazy" decoding="async"></figure>
-   <div class="help-txt"><h3>住むところを探します</h3><p>お部屋をご紹介できます。</p><p class="ph-note">写真：お部屋の一例</p></div>
-  </div>
-  <div class="help-item">
-   <figure><img src="img/art-bento.webp" alt="お弁当を手渡しているイラスト" width="1040" height="777" loading="lazy" decoding="async"></figure>
-   <div class="help-txt"><h3>決まるまでの生活を支えます</h3><p>お弁当をお渡しします。</p></div>
-  </div>
+  <ol class="steps">
+   <li>
+    <figure><img src="img/art-tetsuzuki.webp" alt="机の上で書類を代わりに書いているイラスト" width="1040" height="777" loading="lazy" decoding="async"></figure>
+    <div class="steps-txt"><h3>手続きを<span class="nb">代わりにします</span></h3><p>書類の書き方が分からなくても大丈夫です。</p></div>
+   </li>
+   <li>
+    <figure><img src="img/photo-room.webp" alt="ご紹介できるお部屋の一例。窓のある洋室と小さなキッチン" width="1400" height="788" loading="lazy" decoding="async"></figure>
+    <div class="steps-txt"><h3>住むところを<span class="nb">探します</span></h3><p>お部屋をご紹介できます。</p><p class="ph-note">写真：お部屋の一例</p></div>
+   </li>
+   <li>
+    <figure><img src="img/art-bento.webp" alt="お弁当を手渡しているイラスト" width="1040" height="777" loading="lazy" decoding="async"></figure>
+    <div class="steps-txt"><h3>決まるまでの<span class="nb">生活を支えます</span></h3><p>お弁当をお渡しします。</p></div>
+   </li>
+  </ol>
  </div>
 </section>
 
 <section class="sec flow">
  <div class="wrap">
-  <h2 class="hd"><span>相談からお金がもらえるまで</span></h2>
+  <h2 class="hd"><span>ご相談から<span class="nb">申請までの流れ</span></span></h2>
   <div class="flow-grid">
    <figure class="flow-photo"><img src="img/photo-soudan.webp" alt="相談室。ソファとテーブルのある部屋" width="1200" height="800" loading="lazy" decoding="async"><figcaption>相談室</figcaption></figure>
    <ol class="flow-list">
@@ -133,10 +138,9 @@
   <h2 class="hd"><span>新着記事</span></h2>
   <div class="col-list">
    <a class="col-card" href="/column-01">
-    <time datetime="2026-08-13">2026.08.13</time>
-    <h3><span class="nb">所持金ゼロでも</span><span class="nb">生活保護の</span><span class="nb">相談はできます</span></h3>
-    <p>お金が一円もなくても、相談はできます。<span class="nb">制度のこと、</span><span class="nb">窓口のことをお伝えします。</span></p>
-    <span class="col-go">読む<span class="ic ic-arrow"></span></span>
+    <img class="col-thumb" src="img/column/col01-1.jpg" alt="朝の食卓に置かれたマグカップ" width="1200" height="675" loading="lazy">
+    <h3>所持金ゼロでも生活保護の相談はできます</h3>
+    <span class="col-meta"><span class="bmark" aria-hidden="true"></span><span class="col-by">ハルサポ</span><time datetime="2026-08-13">2026年8月13日</time></span>
    </a>
   </div>
   <p class="col-more"><a href="/column">コラムを一覧で見る</a></p>
@@ -147,7 +151,7 @@
  <div class="cta-panel">
   <div class="cta-txt">
    <h2>ひとりで悩まないでください。<br>まず、電話してください。</h2>
-   <a class="btn btn-cta btn-lg" href="tel:0672203387">電話する<span class="ic ic-arrow"></span></a>
+   <a class="btn btn-tel" href="tel:0672203387"><span class="tel-ic" aria-hidden="true"></span><span class="tel-txt"><span class="tel-label">電話する</span><span class="tel-no">06-7220-3387</span></span></a>
    <p class="cta-line"><a href="https://lin.ee/ubh5qsT">つながらないときはLINE</a></p>
   </div>
  </div>
@@ -176,7 +180,7 @@
  <p class="copy">© ハル行政書士事務所 ／ 制作: <a href="https://kdm-japan.com/" style="color:inherit">株式会社KDM</a></p>
 </footer>
 
-<a class="fab-tel" href="tel:0672203387"><span class="fab-ic" aria-hidden="true"></span><span class="fab-label">電話する</span></a>
+<a class="fab-tel" href="tel:0672203387" aria-label="電話する"><span class="tel-ic" aria-hidden="true"></span></a>
 
 <script>
 var b=document.getElementById('menuBtn'),n=document.getElementById('gnav');
