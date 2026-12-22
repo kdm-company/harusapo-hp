@@ -35,31 +35,36 @@ body .prose a{color:var(--c-head)}
    ============================================ */
 :root{--c-tel:#8F4036}
 
-/* ---------- ヒーロー：1枚の景色の中に、言葉が入る ---------- */
-body .fv.fv-art{position:relative;display:flex;min-height:0;padding:0;overflow:hidden;background:var(--color-background)}
+/* ---------- ヒーロー：キャッチを真ん中に、町の景色がまわりを囲む ---------- */
+body .fv.fv-art{position:relative;display:flex;align-items:center;justify-content:center;min-height:0;padding:0;overflow:hidden;background:var(--color-background);text-align:center}
 body .fv.fv-art::before,body .fv.fv-art::after,body .fv.fv-art .fv-inner::before{content:none}
 .fv-visual{position:absolute;inset:0}
-.fv-visual img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%);mask-image:linear-gradient(180deg,transparent 0,#000 14%)}
-body .fv.fv-art .fv-inner{position:relative;z-index:1;display:block;width:100%;max-width:none;margin:0}
+.fv-visual img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 6%);mask-image:linear-gradient(180deg,transparent 0,#000 6%)}
+body .fv.fv-art .fv-inner{position:relative;z-index:1;display:block;width:100%;max-width:none;margin:0;padding:0 20px}
 body .fv.fv-art h1{margin:0;white-space:normal;color:var(--color-text);text-wrap:initial}
 body .fv.fv-art h1 br{display:none}
-body .fv.fv-art .fv-main{display:block}
-body .fv.fv-art .fv-main .nb:first-child{display:block}
-body .fv.fv-art .fv-accent{display:block;color:var(--c-head)}
+body .fv.fv-art .fv-main,body .fv.fv-art .fv-main .nb:first-child,body .fv.fv-art .fv-accent{display:block}
+body .fv.fv-art .fv-accent{color:var(--c-head)}
 body .fv.fv-art .fv-sub{font-weight:700;color:var(--color-text)}
 @media (max-width:767px){
-body .fv.fv-art{min-height:min(172vw,900px);text-align:center}
-body .fv.fv-art .fv-inner{padding:22px 20px 0}
+body .fv.fv-art{align-items:flex-start;min-height:193vw}
+body .fv.fv-art .fv-inner{padding-top:44.5vw}
 body .fv.fv-art h1{font-size:min(33px,8.4vw);line-height:1.5;letter-spacing:.04em}
-body .fv.fv-art .fv-accent{margin-top:8px;font-size:min(18px,4.7vw);line-height:1.7}
-body .fv.fv-art .fv-sub{margin:10px 0 18px;font-size:15px;line-height:1.85}
+body .fv.fv-art .fv-accent{margin-top:8px;font-size:min(17px,4.4vw);line-height:1.7;letter-spacing:.03em}
+body .fv.fv-art .fv-sub{margin:8px 0 16px;font-size:min(15px,4.1vw);line-height:1.85}
+}
+@media (min-width:480px) and (max-width:767px){
+body .fv.fv-art h1{font-size:8vw}
+body .fv.fv-art .fv-accent{font-size:4.1vw}
+body .fv.fv-art .fv-sub{margin:1.6vw 0 3.6vw;font-size:3.4vw}
 }
 @media (min-width:768px){
-body .fv.fv-art{align-items:center;min-height:clamp(440px,48vw,720px);text-align:left}
-body .fv.fv-art .fv-inner{width:min(100% - 80px,1160px);margin:0 auto;padding:0 0 clamp(60px,9vw,130px)}
-body .fv.fv-art h1{font-size:clamp(32px,3.9vw,54px);line-height:1.5;letter-spacing:.04em}
-body .fv.fv-art .fv-accent{margin-top:12px;font-size:clamp(17px,1.75vw,23px);line-height:1.7}
-body .fv.fv-art .fv-sub{margin:14px 0 24px;font-size:clamp(15px,1.25vw,17px);line-height:1.9}
+.fv-visual img{object-position:50% 34%}
+body .fv.fv-art{min-height:min(52vw,900px)}
+body .fv.fv-art .fv-inner{padding-bottom:clamp(40px,7vw,120px)}
+body .fv.fv-art h1{font-size:clamp(28px,3.9vw,60px);line-height:1.5;letter-spacing:.04em}
+body .fv.fv-art .fv-accent{margin-top:10px;font-size:clamp(16px,1.75vw,25px);line-height:1.7}
+body .fv.fv-art .fv-sub{margin:12px 0 22px;font-size:clamp(14px,1.25vw,18px);line-height:1.9}
 }
 
 /* ---------- 電話のボタン：受話器と番号を入れた、まじめな形 ---------- */
@@ -152,8 +157,7 @@ body .cta .btn-tel{gap:10px;min-height:56px;padding:6px 18px 6px 14px}
 .cta .tel-no{font-size:18px}
 body .cta-panel,body .cta-slim .cta-panel{padding:20px 18px;background-size:158px auto;background-position:right -26px bottom -8px}
 }
-/* ヒーローの絵の位置（PC）・お悩みの絵の余白・ボタンの赤をそろえる */
-@media (min-width:768px){.fv-visual img{object-position:50% 36%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 6%);mask-image:linear-gradient(180deg,transparent 0,#000 6%)}}
+/* お悩みの絵の余白・ボタンの赤をそろえる */
 @media (max-width:767px){
 body .sec.worry .hd{margin-bottom:14px}
 .worry-art{width:min(64%,250px)}
@@ -161,13 +165,9 @@ body .sec.worry .hd{margin-bottom:14px}
 }
 body .btn-cta{background:var(--c-tel)}
 body .btn-cta:hover{background:#7A342B}
-@media (min-width:1500px){body .fv.fv-art{min-height:min(48vw,860px)}}
 .worry-art img{-webkit-mask-image:linear-gradient(90deg,transparent 1%,#000 10%,#000 90%,transparent 99%),linear-gradient(180deg,transparent 1%,#000 10%,#000 90%,transparent 99%);mask-image:linear-gradient(90deg,transparent 1%,#000 10%,#000 90%,transparent 99%),linear-gradient(180deg,transparent 1%,#000 10%,#000 90%,transparent 99%);-webkit-mask-composite:source-in;mask-composite:intersect}
 @media (max-width:767px){.worry-art img{aspect-ratio:5/4;object-position:50% 88%}}
 /* 小さいスマホ：葉と言葉、町の絵とリンクが重ならないように */
 @media (max-width:374px){
-body .fv.fv-art{min-height:196vw}
-body .fv.fv-art .fv-inner{padding:18px 12px 0}
-body .fv.fv-art .fv-sub{font-size:14px;letter-spacing:.02em}
 body .cta-panel,body .cta-slim .cta-panel{background-size:122px auto}
 }
