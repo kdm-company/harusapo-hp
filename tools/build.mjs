@@ -107,19 +107,19 @@ ${render(p.body)}
   return tpl.slice(0, tpl.indexOf('<title>')) + head + cut('<link rel="stylesheet" href="home.css">', '<section class="phd">') + main + cut('<section class="sec cta cta-slim">');
 }
 
-const card = (p, thumb) => `   <a class="col-card" href="/${p.path}">
-${thumb ? `    <img class="col-thumb" src="${p.image}" alt="${esc(p.alt)}" width="1200" height="675" loading="lazy">\n` : ''}    <time datetime="${p.date}">${p.date.replace(/-/g, '.')}</time>
+const jpDate = (d) => { const [y, m, x] = d.split('-').map(Number); return `${y}年${m}月${x}日`; };
+const card = (p) => `   <a class="col-card" href="/${p.path}">
+    <img class="col-thumb" src="${p.image}" alt="${esc(p.alt)}" width="1200" height="675" loading="lazy">
     <h3>${esc(p.title)}</h3>
-    <p>${esc(p.card)}</p>
-    <span class="col-go">読む<span class="ic ic-arrow"></span></span>
+    <span class="col-meta"><span class="bmark" aria-hidden="true"></span><span class="col-by">ハルサポ</span><time datetime="${p.date}">${jpDate(p.date)}</time></span>
    </a>
 `;
 
 /** 一覧の先頭に新しい記事を足す。max があれば、手で書いた記事（column-01）も合わせてその本数まで */
-function addCards(html, posts, thumb, max = Infinity) {
+function addCards(html, posts, max = Infinity) {
   const m = html.match(/( {2}<div class="col-list">\n)([\s\S]*?)(\n? {2}<\/div>)/) || fail('col-list がありません');
   const old = m[2].match(/ {3}<a class="col-card"[\s\S]*?<\/a>\n?/g) || [];
-  const all = [...posts.map((p) => card(p, thumb)), ...old.map((c) => c.replace(/\n?$/, '\n'))].slice(0, max);
+  const all = [...posts.map((p) => card(p)), ...old.map((c) => c.replace(/\n?$/, '\n'))].slice(0, max);
   return html.replace(m[0], () => m[1] + all.join('') + '  </div>');
 }
 
@@ -135,8 +135,8 @@ export function build() {
   if (posts.length) {
     const tpl = read('column-01.html');
     for (const p of posts) fs.writeFileSync(path.join(DIST, `${p.path}.html`), postPage(p, tpl));
-    fs.writeFileSync(path.join(DIST, 'column.html'), addCards(read('column.html'), posts, true));
-    fs.writeFileSync(path.join(DIST, 'index.html'), addCards(read('index.html'), posts, false, LATEST));
+    fs.writeFileSync(path.join(DIST, 'column.html'), addCards(read('column.html'), posts));
+    fs.writeFileSync(path.join(DIST, 'index.html'), addCards(read('index.html'), posts, LATEST));
     const urls = posts.map((p) => `  <url><loc>${ORIGIN}/${p.path}</loc><lastmod>${p.date}</lastmod></url>\n`).join('');
     const sm = read('sitemap.xml')
       .replace(/(<loc>https:\/\/haru-sapo\.com\/(?:column)?<\/loc><lastmod>)([\d-]+)/g, (_, a, d) => a + (d > posts[0].date ? d : posts[0].date))
